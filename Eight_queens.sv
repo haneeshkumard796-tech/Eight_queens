@@ -14,35 +14,25 @@ class eight_queen;
 			}
 		}
 		}
-	constraint queens{
-		unique {q};		
+	constraint queens_valid_columns{
+		foreach(q[i]) 
+			q[i] inside {[0:7]};		
+	}
 
-		foreach(q[i]){
-			q[i] inside {[0:7]};
-			(i>0) ->{q[i] != (q[0] - i);
-				  q[i] != (q[0] + i);	
-				 }
-			(i>1) ->{q[i] != (q[1] - (i-1));
-				  q[i] != (q[1] + (i-1));	
-				 }
-			(i>2) ->{q[i] != (q[2] - (i-2));
-				  q[i] != (q[2] + (i-2));	
-				 }
-			(i>3) ->{q[i] != (q[3] - (i-3));
-				  q[i] != (q[3] + (i-3));	
-				 }
-			(i>4) ->{q[i] != (q[4] - (i-4));
-				  q[i] != (q[4] + (i-4));	
-				 }
-			(i>5) ->{q[i] != (q[5] - (i-5));
-				  q[i] != (q[5] + (i-5));	
-				 }	
-			(i>6) ->{q[i] != (q[6] - (i-6));
-				  q[i] != (q[6] + (i-6));	
-				 }
-		}
-		}
+	constraint queens_unique_colums{
+		unique {q};
+	}
 
+	constraint queens_diagonal_attack_prevention{
+		foreach(q[i])
+			foreach(q[j]) {
+				(i>j) -> {
+					(q[i] - q[j]) != (i-j);
+					(q[i] - q[j]) != (j-i);
+				}
+			}
+	}	
+	
 	function void post_randomize();
 		foreach(ch[i])
 			ch[i][q[i]] = 1'bx;
