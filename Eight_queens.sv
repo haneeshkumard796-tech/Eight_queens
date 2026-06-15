@@ -19,7 +19,6 @@ class eight_queen;
 
 		foreach(q[i]){
 			q[i] inside {[0:7]};
-			
 			(i>0) ->{q[i] != (q[0] - i);
 				  q[i] != (q[0] + i);	
 				 }
